@@ -1,0 +1,127 @@
+Program:
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class Student {
+    int id;
+    String name;
+    int age;
+    String course;
+
+    public Student(int id, String name, int age, String course) {
+        this.id = id;
+        this.name = name;
+        this.age = age;
+        this.course = course;
+    }
+
+    public void display() {
+        System.out.println("ID: " + id + ", Name: " + name + ", Age: " + age + ", Course: " + course);
+    }
+}
+
+public class StudentManagementSystem {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        ArrayList<Student> students = new ArrayList<>();
+
+        int choice;
+        do {
+            System.out.println("\n--- Student Management Menu ---");
+            System.out.println("1. Add Student");
+            System.out.println("2. View All Students");
+            System.out.println("3. Search Student by ID");
+            System.out.println("4. Exit");
+            System.out.print("Choose an option: ");
+            choice = scanner.nextInt();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter ID: ");
+                    int id = scanner.nextInt();
+                    scanner.nextLine(); // consume newline
+                    System.out.print("Enter Name: ");
+                    String name = scanner.nextLine();
+                    System.out.print("Enter Age: ");
+                    int age = scanner.nextInt();
+                    scanner.nextLine(); // consume newline
+                    System.out.print("Enter Course: ");
+                    String course = scanner.nextLine();
+                    students.add(new Student(id, name, age, course));
+                    System.out.println("Student added successfully.");
+                    break;
+
+                case 2:
+                    System.out.println("\n--- Student List ---");
+                    for (Student s : students) {
+                        s.display();
+                    }
+                    break;
+
+                case 3:
+                    System.out.print("Enter Student ID to search: ");
+                    int searchId = scanner.nextInt();
+                    boolean found = false;
+                    for (Student s : students) {
+                        if (s.id == searchId) {
+                            s.display();
+                            found = true;
+                            break;
+                        }
+                    }
+                    if (!found) {
+                        System.out.println("Student not found.");
+                    }
+                    break;
+
+                case 4:
+                    System.out.println("Exiting Student Management System. Goodbye!");
+                    break;
+
+                default:
+                    System.out.println("Invalid option. Try again.");
+            }
+        } while (choice != 4);
+
+        scanner.close();
+    }
+}
+Output:
+--- Student Management Menu ---
+1. Add Student
+2. View All Students
+3. Search Student by ID
+4. Exit
+Choose an option: 1
+Enter ID: 101
+Enter Name: ram
+Enter Age: 18
+Enter Course: cse
+Student added successfully.
+
+--- Student Management Menu ---
+1. Add Student
+2. View All Students
+3. Search Student by ID
+4. Exit
+Choose an option: 2
+
+--- Student List ---
+ID: 101, Name: ram, Age: 18, Course: cse
+
+--- Student Management Menu ---
+1. Add Student
+2. View All Students
+3. Search Student by ID
+4. Exit
+Choose an option: 3
+Enter Student ID to search: 101
+ID: 101, Name: ram, Age: 18, Course: cse
+
+--- Student Management Menu ---
+1. Add Student
+2. View All Students
+3. Search Student by ID
+4. Exit
+Choose an option: 4
+Exiting Student Management System. Goodbye!
